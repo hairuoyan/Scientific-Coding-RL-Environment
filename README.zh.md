@@ -53,7 +53,7 @@ GitHub 代码包提供运行工具、任务清单和结果。配套 HF 数据集
 
     python3 harness/install_tasks.py --domain physics --dataset-dir ../Hugging-Face-Datasets/task-index
 
-当前本地草稿通过 [dataset-requirement.json](dataset-requirement.json) 锁定数据集版本和清单摘要。安装器校验归档、任务文件和源码指纹，遇到已修改的工作区会保留作答。详见[运行指南](harness/README.md)。
+公开 HF 数据集通过 [dataset-requirement.json](dataset-requirement.json) 锁定仓库提交与清单摘要。直接从 HF 安装时，先安装 huggingface_hub，然后运行 `python3 harness/install_tasks.py --domain physics`。安装器校验归档、任务文件和源码指纹，遇到已修改的工作区会保留作答。详见[运行指南](harness/README.md)。
 
 [各题范围](docs/SCOPE.md)列出实际判分的功能。原题中的长报告、全量上游测试、云端仿真和多平台实验未计入奖励。项目未配置 CI，GRPO 和 SFT 留待后续接入。当前结果只验证环境与已知补丁，尚未测量模型训练效果。
 

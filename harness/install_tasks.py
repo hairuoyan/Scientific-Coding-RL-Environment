@@ -6,7 +6,6 @@ import json
 from pathlib import Path
 import tarfile
 import tempfile
-import urllib.request
 
 from workspaces import CATALOG, ROOT, fingerprint
 
@@ -49,10 +48,22 @@ def main():
         def fetch(name):
             if local is not None:
                 return local / name
-            path = Path(temp) / Path(name).name
-            url = f"https://huggingface.co/datasets/{pin['hf_repository']}/resolve/{pin['hf_revision']}/{name}"
-            urllib.request.urlretrieve(url, path)
-            return path
+            try:
+                from huggingface_hub import hf_hub_download
+            except ImportError:
+                parser.error(
+                    "Remote installation requires huggingface_hub. Install it or supply --dataset-dir."
+                )
+            return Path(
+                hf_hub_download(
+                    repo_id=pin["hf_repository"],
+                    repo_type="dataset",
+                    revision=pin["hf_revision"],
+                    filename=name,
+                    token=True if pin.get("dataset_status") == "PRIVATE" else None,
+                    cache_dir=temp,
+                )
+            )
 
         manifest = fetch("release.json")
         if digest(manifest) != pin["release_sha256"]:

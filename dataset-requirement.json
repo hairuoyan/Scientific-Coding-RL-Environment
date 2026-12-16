@@ -1,8 +1,8 @@
 {
   "dataset_version": "0.2.0",
   "task_count": 7,
-  "dataset_status": "LOCAL_DRAFT",
-  "hf_repository": null,
-  "hf_revision": null,
+  "dataset_status": "PUBLIC",
+  "hf_repository": "canxiusi/Scientific-Coding-RL-Environment",
+  "hf_revision": "4bf74051e76c2c223fcda6612fbaa8a5c5dd183b",
   "release_sha256": "8e5d962af42003fdffb9dd0bbc25308e85cc073f668f8befc79f25047ffb94e7"
 }

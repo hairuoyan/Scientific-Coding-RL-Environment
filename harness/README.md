@@ -6,7 +6,7 @@ Python 3.12+, Git and tar prepare the sources. Executing the verifier additional
 
     python3 harness/install_tasks.py --dataset-dir ../Hugging-Face-Datasets/task-index --domain physics
 
-Use Python 3.12+ and the dataset snapshot matching dataset-requirement.json. Omit --domain to install all seven. Each archive contains the complete pinned workspace. A repeated install verifies existing source and task files and preserves local edits. Use a fresh working copy for agent attempts. The code manifest and historical control records can be checked before installing any task. After installation, check_release.py also checks the installed task configuration.
+Use Python 3.12+ and the dataset snapshot matching dataset-requirement.json. For remote installation, install huggingface_hub and omit --dataset-dir. Omit --domain to install all seven. Each archive contains the complete pinned workspace. A repeated install verifies existing source and task files and preserves local edits. Use a fresh working copy for agent attempts. The code manifest and historical control records can be checked before installing any task. After installation, check_release.py also checks the installed task configuration.
 
 ## Score source changes
 

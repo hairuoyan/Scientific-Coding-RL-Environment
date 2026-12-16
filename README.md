@@ -24,7 +24,7 @@ The code release contains the harness, catalog and public results. The matching 
 
     python3 harness/install_tasks.py --domain physics --dataset-dir ../Hugging-Face-Datasets/task-index
 
-The local draft is pinned by [dataset-requirement.json](dataset-requirement.json). Its digest authenticates the expected manifest relative to this code release. The installer checks archive hashes, task files and workspace fingerprints. Existing locally edited workspaces are preserved. See the [execution guide](harness/README.md).
+The public HF dataset is pinned by [dataset-requirement.json](dataset-requirement.json). Its digest authenticates the expected manifest relative to this code release. To install remotely, install huggingface_hub and run `python3 harness/install_tasks.py --domain physics`. The installer checks archive hashes, task files and workspace fingerprints. Existing locally edited workspaces are preserved. See the [execution guide](harness/README.md).
 
 ## Historical model results
 
