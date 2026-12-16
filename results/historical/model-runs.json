@@ -71,7 +71,7 @@
         "passed": 1773,
         "skipped": 995,
         "xfailed": 37,
-        "evidence": "delivery-derived SFT messages",
+        "evidence": "processed SFT messages",
         "evidence_line": 565,
         "evidence_file_sha256": "375e186f9ad76dc41ffc9e8249ce9a49984436f351c345c578c14a299ec5cefb",
         "source_trajectory_sha256": "a0cabcffec4586d9154acb60bee0cb32eb21afe4a7b74f641ba82c74da4929a8"
@@ -133,7 +133,7 @@
         "passed": 2252,
         "skipped": 3,
         "xfailed": 0,
-        "evidence": "delivery-derived SFT messages",
+        "evidence": "processed SFT messages",
         "evidence_line": 511,
         "evidence_file_sha256": "5dedea257c41f8b1ac6cb13e4a330df4d9d89f33e8ed818d00f582bf24499798",
         "source_trajectory_sha256": "a1baf092d2f36c227de4d69b353afebfc41000a59b795fce718fefd7476daee3"
@@ -182,7 +182,7 @@
         "passed": 1454,
         "skipped": 40,
         "xfailed": 0,
-        "evidence": "delivery-derived SFT messages",
+        "evidence": "processed SFT messages",
         "evidence_line": 337,
         "evidence_file_sha256": "e8ac190b22a6549efcc41c74a75d291621832e35afe7acf2bc39c79df1b8003d",
         "source_trajectory_sha256": "4eb844b0a494a5be0d69c2d3203c5372ca099a0a1fe53dbd2206261a63c8d3e7"

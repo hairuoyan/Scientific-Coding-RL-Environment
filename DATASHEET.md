@@ -2,7 +2,7 @@
 
 The release contains seven software repair tasks, one per domain. They come from historical issues in seven open-source projects. For each task, provenance.json identifies its original task ID, Git repository, base revision and reference fix sources. The English instructions translate the observable requirements into a reproducible contract. Reference patches include upstream changes and local corrections. See [scope](docs/SCOPE.md) for coverage.
 
-The source snapshots contain 35,909 files and links. Git history and external submodules are outside the export. The HF dataset archives contain the full verified workspaces. The GitHub code distribution pins the dataset manifest and installs those archives on demand. The release includes selected upstream build inputs, test code and patches with the associated [license files](licenses). No private customer documents, teacher sessions, model weights or access tokens are required.
+The source snapshots contain 35,909 files and links. Git history and external submodules are outside the export. The HF dataset archives contain the full verified workspaces. The GitHub code distribution pins the dataset manifest and installs those archives on demand. The release includes selected upstream build inputs, test code and patches with the associated [license files](licenses).
 
 The release is intended for testing RLVR integration and studying repository repair. Checks and reference solutions are public. No held-out split or decontamination study is provided. Different environments have different numbers of equally weighted checks. A high reward only establishes the behavior covered by that contract.
 

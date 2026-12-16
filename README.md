@@ -21,7 +21,7 @@ verification, loss masks, PEFT LoRA training and an optional QLoRA configuration
 We [trained a Qwen2.5-Coder-0.5B-Instruct adapter](sft/run.json) for nine steps
 and [reloaded it](sft/reload.json). All 96 LoRA tensors changed. The reference
 repairs passed 38/38 and 9/9 checks. Student performance on unseen tasks remains
-unmeasured. The release excludes private teacher sessions.
+unmeasured.
 
 ## Verify a source release
 

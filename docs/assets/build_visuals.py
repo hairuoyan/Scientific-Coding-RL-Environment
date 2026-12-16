@@ -69,7 +69,7 @@ def build(lang):
           text(940, 467, label('每次作答结束后评分', 'Score once the attempt is submitted'), 17, '#d6f3ed'),
           text(920, 531, label('同时输出逐项结果与错误状态', 'Return per-case results and error status'), 19, TEAL, 600),
           text(920, 561, label('基础设施故障的样本不进入训练', 'Exclude infrastructure failures from training'), 18, MUTED),
-          text(920, 608, label('当前交付到此处的环境与评分能力', 'Environment and scoring are included in this release'), 17, TEAL),
+          text(920, 608, label('本版提供任务环境和独立判分器', 'Environment and scoring are included in this release'), 17, TEAL),
           arrow('M 1146 644 L 1146 687', MUTED, True),
           box(892, 695, 508, 115, '#f8f9fb', '#93a3b1', True),
           text(916, 730, label('后续接入 · 外部训练器', 'Future integration · External trainer'), 23, MUTED, 700),

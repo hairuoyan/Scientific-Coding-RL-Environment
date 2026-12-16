@@ -34,8 +34,7 @@ and `train_on_prompt: false` with the included LLaMA-Factory dataset registratio
 
 This is a smoke-test training split. Rows from the same repair overlap.
 Keep all variants of a task together. Do not report evaluation on either
-training task as evidence of generalization. No private teacher transcripts,
-learned model weights, or held-out data are distributed in the default export.
+training task as evidence of generalization.
 
 [Pipeline and usage](https://github.com/canxiusi/Scientific-Coding-RL-Environment/tree/main/sft)
 · [Public task archives](https://huggingface.co/datasets/canxiusi/Scientific-Coding-RL-Environment)

@@ -4,8 +4,7 @@
 
 Start with two public, scripted examples. Inspect a task and its source excerpts,
 predict the next read or patch, and train a small adapter. The same format accepts
-reviewed completions from a teacher model. Private customer sessions stay outside
-this repository.
+reviewed completions from a teacher model.
 
 | Public reference replay | Source reads | Final patch | Docker verification | Export rows |
 | --- | ---: | ---: | ---: | ---: |
@@ -137,6 +136,5 @@ a first pass. Exclude unsuitable reads from supervision by setting their
 `loss_weight` to 0 before verification. Use the verify and prepare commands
 above with the new paths. Repeat `--record` to merge approved examples.
 
-Only public reference replays are bundled. The teacher client was tested with
-mocked replies. For a real study, keep entire tasks and related variants out of
-the training set, then run fresh student attempts on those held-out tasks.
+The teacher interface was tested with simulated responses. To measure generalization,
+hold out entire tasks and related variants, then evaluate fresh student attempts.

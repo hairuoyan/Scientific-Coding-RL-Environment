@@ -4,8 +4,7 @@ Follow the [SFT guide](../sft/README.md) for runnable commands, the record schem
 teacher collection and the reload test. The [data card](../sft/DATA_CARD.md)
 describes the generated split. Two public reference repairs provide nine
 supervised actions. Scripted source reads and existing patches make a
-reproducible training fixture. The original Frontier-Bench teacher sessions
-remain private. The [recorded LoRA run](../sft/run.json) and
+reproducible training fixture. The [recorded LoRA run](../sft/run.json) and
 [reload check](../sft/reload.json) cover training examples only.
 
 ## RL integration
@@ -39,7 +38,7 @@ python3 -m sft.prepare
 默认读取[控制器](../sft/examples/robotics.json)和 [CAD](../sft/examples/cad.json)
 两份公开参考解回放。脚本预先知道修改位置，读取固定版本源码中的指定行，
 最后提交公开补丁。两份补丁在独立 Docker 容器中分别通过 38/38 和 9/9 项检查。
-这些分数属于参考解。原始客户轨迹、交付包和私有教师模型会话均未进入发布内容。
+这些分数属于参考解。
 
 导出目录 `local-data/sft/` 包含 ShareGPT 格式的训练集、LLaMA-Factory 注册文件、
 数据卡、来源摘要和许可文件。每条样本只监督最后一次助手操作。题面、工具观察和历史动作
