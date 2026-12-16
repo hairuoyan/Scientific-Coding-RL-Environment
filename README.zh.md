@@ -1,10 +1,23 @@
 # Scientific Coding RL Environment
 
-[English](README.md) · [任务清单](catalog.json) · [运行指南](harness/README.md) · [对照结果](results/validated/docker-controls.json) · [训练接入](docs/TRAINING.md)
+[English](README.md) · [任务清单](catalog.json) · [运行指南](harness/README.md) · [对照结果](results/validated/docker-controls.json) · [SFT 快速上手](docs/TRAINING.md#中文说明)
 
 模型在七个真实开源项目的修复前源码中查找问题、修改实现、运行测试。独立容器通过项目本身的 API 或原生 C++ 求解器检查行为，返回 0 到 1 的功能奖励。环境可用于基于可验证奖励的强化学习（RLVR）。
 
-**0.2.0 本地候选版**使用完整 Git 源码快照。每个工作区保留原仓库的目录结构、生产代码、单元测试、文档与已有构建文件。快照按提交导出，不含 Git 历史和外部子模块内容。原始客户题面经改写，模型执行轨迹和交付包不进入发行版。
+**0.2.0 题包**使用完整 Git 源码快照。每个工作区保留原仓库的目录结构、生产代码、单元测试、文档与已有构建文件。快照按提交导出，不含 Git 历史和外部子模块内容。原始客户题面经改写，私有模型轨迹和客户交付包不进入发行版。
+
+## 监督微调（SFT）
+
+用[控制器修复](sft/examples/robotics.json)和 [CAD 关节变换](sft/examples/cad.json)两道公开题演示如何训练模型读取源码、提交补丁。脚本按已知参考解回放 7 次源码读取和 2 次补丁提交，生成 9 条有重叠上下文的 ShareGPT 样本。每条只监督末次助手操作。
+
+    python3 -m sft.prepare
+    python3 -m unittest -v sft.test_pipeline
+
+无需下载题包或模型即可导出并检查数据。[中文训练指南](docs/TRAINING.md#中文说明)介绍 LoRA 训练、损失掩码和适配器复核。[采集脚本](sft/collect.py)还可接入教师模型，审核后通过独立 Docker 判分器筛选成功样本。
+
+我们在 Qwen2.5-Coder-0.5B-Instruct 上[实跑了 9 步 LoRA](sft/run.json)，96 个 LoRA 参数张量均有变化，并完成[适配器重新加载验证](sft/reload.json)。两份参考补丁分别通过 38/38 和 9/9 项检查。学生模型在未见任务上的解题能力仍待评测。
+
+## 七个领域的环境对照
 
 | 领域 | 原仓库与任务 | 文件数 | 检查数 | 初始 | 部分修复 | 参考解 |
 | --- | --- | ---: | ---: | ---: | ---: | ---: |
@@ -29,7 +42,7 @@
 | CAD | 9/9 | 1.000 |
 | 物理 | 2/27 | 0.074 |
 
-[历史结果和复测方法](results/historical/README.md)列出原题测试范围、补丁来源和运行条件。数学、地球科学、机器人学只有环境对照结果。新版题面上重新作答的模型成绩，以及同条件 Qwen 对照，仍待测量。
+[历史结果和复测方法](results/historical/README.md)列出原题测试范围、补丁来源和运行条件。数学、地球科学、机器人学在这批记录中没有历史模型成绩。新版题面上重新作答的模型成绩，以及同条件 Qwen 对照，仍待测量。
 
 ## 检查发行包
 
@@ -45,17 +58,18 @@
 
 外部 rollout runner 提供模型与工具接口。每轮从固定提交的仓库状态开始，智能体读取文件、编辑代码、执行命令或本地测试，再根据工具返回的观察继续作答。完成后，将本题指定的生产代码目录交给独立判分器，按通过检查数占总检查数的比例返回 `reward.json.functional` 终局奖励。
 
-图中的虚线表示未来训练接入。GRPO、SFT、轨迹收集和策略更新尚未实现。基础设施故障与候选代码未通过检查需要分别记录，详见[训练接入说明](docs/TRAINING.md)。
+图中的虚线表示外部在线训练器的接入位置。GRPO 留待后续接入，离线 SFT 可独立运行。基础设施故障与候选代码未通过检查需要分别记录，详见[训练接入说明](docs/TRAINING.md)。
 
 ## 安装可执行题包
 
-GitHub 代码包提供运行工具、任务清单和结果。配套 HF 数据集按题打包，含固定提交的完整源码、题面、参考解和独立判分器。在代码根目录运行以下命令安装物理题，去掉 --domain physics 可安装全部七题。
+GitHub 代码包提供运行工具、任务清单和结果。配套 [HF 数据集](https://huggingface.co/datasets/canxiusi/Scientific-Coding-RL-Environment)按题打包，含固定提交的完整源码、题面、参考解和独立判分器。在代码根目录运行以下命令安装控制器修复题，去掉 --domain physics 可安装全部七题。
 
-    python3 harness/install_tasks.py --domain physics --dataset-dir ../Hugging-Face-Datasets/task-index
+    python3 -m pip install huggingface_hub
+    python3 harness/install_tasks.py --domain robotics
 
-公开 HF 数据集通过 [dataset-requirement.json](dataset-requirement.json) 锁定仓库提交与清单摘要。直接从 HF 安装时，先安装 huggingface_hub，然后运行 `python3 harness/install_tasks.py --domain physics`。安装器校验归档、任务文件和源码指纹，遇到已修改的工作区会保留作答。详见[运行指南](harness/README.md)。
+公开 HF 数据集通过 [dataset-requirement.json](dataset-requirement.json) 锁定仓库提交与清单摘要。使用本地题包时可追加 `--dataset-dir /path/to/task-index`。安装器校验归档、任务文件和源码指纹，遇到已修改的工作区会保留作答。详见[运行指南](harness/README.md)。
 
-[各题范围](docs/SCOPE.md)列出实际判分的功能。原题中的长报告、全量上游测试、云端仿真和多平台实验未计入奖励。项目未配置 CI，GRPO 和 SFT 留待后续接入。当前结果只验证环境与已知补丁，尚未测量模型训练效果。
+[各题范围](docs/SCOPE.md)列出实际判分的功能。原题中的长报告、全量上游测试、云端仿真和多平台实验未计入奖励。环境对照使用已知补丁，项目尚未配置 CI。
 
 上游源码、补丁和依赖各自适用其原有许可，见 [NOTICE](NOTICE) 与 [licenses](licenses)。
 

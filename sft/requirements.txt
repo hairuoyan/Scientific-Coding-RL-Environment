@@ -1,0 +1,5 @@
+# Versions used for the standalone LoRA smoke run (Python 3.12).
+torch==2.13.0
+transformers==5.15.0
+peft==0.20.0
+accelerate==1.14.0

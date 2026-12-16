@@ -9,3 +9,14 @@ The release is intended for testing RLVR integration and studying repository rep
 The Docker controls run in separate containers with networking disabled during scoring. Harbor runs with the local provider's standard networking. Scoring checks need no language model or hosted simulator. The agent and verifier have separate filesystems, and the test process runs as an unprivileged user. Public tests run in the same interpreter as the submitted Python modules. A deliberately adversarial submission could interfere with that interpreter. Use isolated workers and independent evaluation for untrusted submissions.
 
 The reported runs used Docker Linux arm64 and Python 3.12 on Apple Silicon. Python dependency snapshots are recorded in each Python task's validation directory. The base image tag and some pip constraints float. A fresh build can resolve different versions.
+
+## Supervised examples
+
+The [SFT data card](sft/DATA_CARD.md) covers a separate export of two public
+reference repairs. It includes source excerpts, scripted read requests and
+patch contents under the associated [python-control](licenses/python-control/LICENSE)
+and [build123d](licenses/build123d/NOTICE) terms. The examples expose the answers
+for those tasks. Their nine training rows share prefixes. Do not mix related
+prefixes or repairs across train and evaluation splits. The paired HF task
+release contains the environments. Generate the supervised split from the
+[GitHub examples](sft/examples) with `python3 -m sft.prepare`.

@@ -74,7 +74,7 @@ def build(lang):
           box(892, 695, 508, 115, '#f8f9fb', '#93a3b1', True),
           text(916, 730, label('后续接入 · 外部训练器', 'Future integration · External trainer'), 23, MUTED, 700),
           text(916, 761, label('采样与轨迹记录 → 策略更新 → 下一轮', 'Collect rollouts → update policy → next attempt'), 18, MUTED),
-          text(916, 791, label('GRPO / SFT 本版尚未实现', 'GRPO / SFT are not implemented in this release'), 17, MUTED),
+          text(916, 791, label('GRPO 待接入，离线 SFT 可独立运行', 'GRPO is planned. Offline SFT runs separately.'), 17, MUTED),
           arrow('M 892 752 L 160 752 L 160 654', MUTED, True),
           text(326, 733, label('更新后的策略 + 重置后的仓库', 'Updated policy + a freshly reset repository'), 19, MUTED, 600),
           text(326, 784, label('虚线表示未来训练接入', 'Dashed paths indicate future training integration'), 17, MUTED),

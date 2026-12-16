@@ -1,8 +1,27 @@
 # Scientific Coding RL Environment
 
-[简体中文](README.zh.md) · [Run the tasks](harness/README.md) · [Catalog](catalog.json) · [Results](results/validated/docker-controls.json) · [Data card](DATASHEET.md)
+[简体中文](README.zh.md) · [Run the tasks](harness/README.md) · [Catalog](catalog.json) · [Results](results/validated/docker-controls.json) · [Data card](DATASHEET.md) · [SFT quickstart](sft/README.md)
 
 Seven repository repair environments for reinforcement learning with verifiable rewards. Each agent starts in the full source tree of a pinned upstream revision. A separate verifier exercises the submitted library or compiles the submitted CBMC code and runs SAT and SMT checks.
+
+## Supervised fine-tuning
+
+Train a small model to request a source excerpt or produce a repair. Two scripted
+replays use the public [python-control](sft/examples/robotics.json) and
+[build123d](sft/examples/cad.json) patches. The student sees the task and prior
+observations. Only the final assistant action in each row contributes to the loss.
+
+    python3 -m sft.prepare
+    python3 -m unittest -v sft.test_pipeline
+
+These offline commands export nine ShareGPT rows and check data integrity.
+The [SFT guide](sft/README.md) covers teacher collection, independent Docker
+verification, loss masks, PEFT LoRA training and an optional QLoRA configuration.
+
+We [trained a Qwen2.5-Coder-0.5B-Instruct adapter](sft/run.json) for nine steps
+and [reloaded it](sft/reload.json). All 96 LoRA tensors changed. The reference
+repairs passed 38/38 and 9/9 checks. Student performance on unseen tasks remains
+unmeasured. The release excludes private teacher sessions.
 
 ## Verify a source release
 
@@ -16,15 +35,16 @@ This offline check validates the file manifest and [recorded results](results/va
 
 An external rollout runner supplies the agent and its tool interface. Each attempt starts from the pinned repository state. The agent reads files, edits code and runs commands or local tests. Tool outputs become observations for the next action. At completion, the designated production subtree goes to an independent verifier. The terminal reward is the fraction of checks passed, returned as `reward.json.functional`.
 
-The dashed loop describes future trainer integration. GRPO, SFT, trajectory collection and policy updates are not implemented. Infrastructure failures must be recorded separately from unsuccessful candidate code. See [training integration](docs/TRAINING.md).
+The dashed loop shows where an external online trainer such as GRPO would update the policy. The offline SFT example runs separately. Infrastructure failures must be recorded separately from unsuccessful candidate code. See [training integration](docs/TRAINING.md).
 
 ## Install executable tasks
 
-The code release contains the harness, catalog and public results. The matching HF dataset contains seven complete task archives, including the pinned source tree, solution and verifier. From the code root, install one task or omit the domain for all seven.
+The code release contains the harness, catalog and public results. The matching [HF dataset](https://huggingface.co/datasets/canxiusi/Scientific-Coding-RL-Environment) contains seven complete task archives, including the pinned source tree, solution and verifier. From the code root, install one task or omit the domain for all seven.
 
-    python3 harness/install_tasks.py --domain physics --dataset-dir ../Hugging-Face-Datasets/task-index
+    python3 -m pip install huggingface_hub
+    python3 harness/install_tasks.py --domain robotics
 
-The public HF dataset is pinned by [dataset-requirement.json](dataset-requirement.json). Its digest authenticates the expected manifest relative to this code release. To install remotely, install huggingface_hub and run `python3 harness/install_tasks.py --domain physics`. The installer checks archive hashes, task files and workspace fingerprints. Existing locally edited workspaces are preserved. See the [execution guide](harness/README.md).
+The public HF dataset is pinned by [dataset-requirement.json](dataset-requirement.json). Its digest authenticates the expected manifest relative to this code release. For a local dataset snapshot add `--dataset-dir /path/to/task-index`. The installer checks archive hashes, task files and workspace fingerprints. Existing locally edited workspaces are preserved. See the [execution guide](harness/README.md).
 
 ## Historical model results
 
@@ -37,7 +57,7 @@ Four original tasks have Opus sessions with recorded upstream test outcomes. We 
 | cad | 9/9 | 1.000 |
 | physics | 2/27 | 0.074 |
 
-See [historical evidence and replay method](results/historical/README.md) for the original test scopes, archive provenance and limits. Mathematics, earth science and robotics have environment controls only. Fresh 0.2.0 rollouts and matched Qwen trials remain unmeasured.
+See [historical evidence and replay method](results/historical/README.md) for the original test scopes, archive provenance and limits. Mathematics, earth science and robotics have no historical model trials in this table. Fresh 0.2.0 rollouts and matched Qwen trials remain unmeasured.
 
 ## Release 0.2.0 controls
 
@@ -53,7 +73,7 @@ See [historical evidence and replay method](results/historical/README.md) for th
 
 These scores come from known patches in offline Docker containers. Within a task, every executable check has equal weight. The partial controls deliberately leave part of the defect unresolved. The public controls measure environment behavior. This release includes no CI workflows.
 
-[Scope](docs/SCOPE.md) describes the adapted specifications and limits. [Training integration](docs/TRAINING.md) documents the future collector interface. [NOTICE](NOTICE) covers upstream code, patches and acknowledgements. This product includes software developed by Daniel Kroening, Edmund Clarke, Computer Science Department, University of Oxford, Computer Science Department, Carnegie Mellon University.
+[Scope](docs/SCOPE.md) describes the adapted specifications and limits. [Training integration](docs/TRAINING.md) explains how supervised repair training and future on-policy updates use different data. [NOTICE](NOTICE) covers upstream code, patches and acknowledgements. This product includes software developed by Daniel Kroening, Edmund Clarke, Computer Science Department, University of Oxford, Computer Science Department, Carnegie Mellon University.
 
 ## Release materials
 

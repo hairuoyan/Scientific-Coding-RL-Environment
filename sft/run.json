@@ -1,0 +1,57 @@
+{
+  "model": "Qwen/Qwen2.5-Coder-0.5B-Instruct",
+  "revision": "ea3f2471cf1b1f0db85067f1ef93848e38e88c25",
+  "train_sha256": "b9d1e9c561898597e8b27a1cc870a4776858972ad478605cc13dfcbb05aa5b87",
+  "rows": 9,
+  "sequence_lengths": [
+    360,
+    861,
+    1336,
+    2913,
+    362,
+    731,
+    920,
+    1048,
+    2346
+  ],
+  "target_tokens": [
+    30,
+    30,
+    29,
+    1352,
+    32,
+    37,
+    26,
+    28,
+    1139
+  ],
+  "supervised": 2703,
+  "masked": 8174,
+  "seed": 42,
+  "device": "mps",
+  "dtype": "torch.bfloat16",
+  "python": "3.12.12",
+  "versions": {
+    "torch": "2.13.0",
+    "transformers": "5.15.0",
+    "peft": "0.20.0"
+  },
+  "rank": 8,
+  "alpha": 16,
+  "lr": 0.0001,
+  "training_losses": [
+    1.63492,
+    0.434804,
+    1.144842,
+    1.014463,
+    1.149522,
+    1.321968,
+    0.924121,
+    0.37673,
+    0.920389
+  ],
+  "steps": 9,
+  "trainable": 540672,
+  "trainable_tensors": 96,
+  "changed_tensors": 96
+}

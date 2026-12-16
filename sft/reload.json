@@ -1,0 +1,8 @@
+{
+  "split": "train",
+  "device": "mps",
+  "train_sha256": "b9d1e9c561898597e8b27a1cc870a4776858972ad478605cc13dfcbb05aa5b87",
+  "tokens": 2703,
+  "base_nll": 0.977742,
+  "reloaded_adapter_nll": 0.964679
+}
