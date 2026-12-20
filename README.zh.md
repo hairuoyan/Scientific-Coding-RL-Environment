@@ -1,5 +1,7 @@
 # Scientific Coding RL Environment
 
+[![License: MITNC-1.0](https://img.shields.io/badge/License-MITNC--1.0-red.svg)](LICENSE)
+
 [English](README.md) · [任务清单](catalog.json) · [运行指南](harness/README.md) · [对照结果](results/validated/docker-controls.json) · [SFT 快速上手](docs/TRAINING.md#中文说明)
 
 模型在七个真实开源项目的修复前源码中查找问题、修改实现、运行测试。独立容器通过项目本身的 API 或原生 C++ 求解器检查行为，返回 0 到 1 的功能奖励。环境可用于基于可验证奖励的强化学习（RLVR）。
@@ -71,7 +73,7 @@ GitHub 代码包提供运行工具、任务清单和结果。配套 [HF 数据�
 
 [各题范围](docs/SCOPE.md)列出实际判分的功能。原题中的长报告、全量上游测试、云端仿真和多平台实验未计入奖励。环境对照使用已知补丁，项目尚未配置 CI。
 
-上游源码、补丁和依赖各自适用其原有许可，见 [NOTICE](NOTICE) 与 [licenses](licenses)。
+原创编排脚本、文档及第一方内容采用 **MIT + NO CLAUDE 协议（`MITNC-1.0`，见 [`LICENSE`](LICENSE)）**；变更前的历史提交仍适用原 MIT 协议（见 [`NOTICE`](NOTICE)）。上游源码、补丁和依赖各自适用其原有许可，见 [NOTICE](NOTICE) 与 [licenses](licenses)。
 
 ## 发布前复核
 

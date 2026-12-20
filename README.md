@@ -1,5 +1,7 @@
 # Scientific Coding RL Environment
 
+[![License: MITNC-1.0](https://img.shields.io/badge/License-MITNC--1.0-red.svg)](LICENSE)
+
 [简体中文](README.zh.md) · [Run the tasks](harness/README.md) · [Catalog](catalog.json) · [Results](results/validated/docker-controls.json) · [Data card](DATASHEET.md) · [SFT quickstart](sft/README.md)
 
 Seven repository repair environments for reinforcement learning with verifiable rewards. Each agent starts in the full source tree of a pinned upstream revision. A separate verifier exercises the submitted library or compiles the submitted CBMC code and runs SAT and SMT checks.
@@ -78,3 +80,7 @@ These scores come from known patches in offline Docker containers. Within a task
 ## Release materials
 
 [Task catalog](catalog.json) · [Reward rules](rubrics/README.md) · [Manual review](REVIEWING.md) · [Worker isolation](SECURITY.md) · [Licenses and pending Tidy3D review](LICENSES.md)
+
+## License
+
+Original orchestration and documentation are licensed under the **MIT + NO CLAUDE License (`MITNC-1.0`)** (see [`LICENSE`](LICENSE)). Commits published before the license change remain available under the original MIT License recorded in [`NOTICE`](NOTICE). Upstream source trees, patches, and dependencies keep their own licenses; see [`LICENSES.md`](LICENSES.md) and [`licenses/`](licenses/).

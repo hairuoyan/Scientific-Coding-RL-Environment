@@ -3,6 +3,6 @@ message: "Please cite this environment if you use it in your work."
 title: "Scientific Coding RL Environment"
 type: software
 version: 0.2.0
-license: MIT
+license-url: "https://github.com/canxiusi/Scientific-Coding-RL-Environment/blob/main/LICENSE"
 authors:
   - name: "Scientific Coding RL Environment contributors"

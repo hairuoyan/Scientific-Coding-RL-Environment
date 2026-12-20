@@ -1,16 +1,63 @@
 Scientific Coding RL Environment
+Copyright (c) 2026 Scientific Coding RL Environment contributors
 
-The root MIT license applies to original orchestration and documentation.
-Upstream source trees, patch contents, build inputs and adapted test files
-retain the corresponding project notices and terms in licenses/ and in each
-materialized source tree. See each task's provenance.json for source URLs.
-The upstream projects have not endorsed this work.
+LICENSING OF THIS REPOSITORY
 
-This product includes software developed by Daniel Kroening,
-Edmund Clarke,
-Computer Science Department, University of Oxford
-Computer Science Department, Carnegie Mellon University
+1. Current license.
+   Original orchestration, documentation, and contributions merged after
+   commit 4fe4a73 (2026-12-16) are licensed under the MIT + NO CLAUDE
+   License (MITNC-1.0, SPDX identifier LicenseRef-MITNC-1.0). The full
+   text is in the LICENSE file.
 
-Review the original notices before redistribution. In particular, the pinned
-Tidy3D release has separate LICENSE and COPYRIGHT texts with different terms.
-Both are preserved. No permission to relicense upstream material is implied.
+2. Earlier commits and contributions.
+   Original materials and any contributions published in
+   canxiusi/Scientific-Coding-RL-Environment up to and including commit
+   4fe4a73 (2026-12-16) were distributed under the MIT License and remain
+   available under that license. Its text is reproduced below. Nothing in
+   the LICENSE file takes away the rights that the MIT License already
+   granted for those earlier commits.
+
+3. Upstream source trees and third-party materials.
+   Upstream source trees, patch contents, build inputs and adapted test
+   files retain the corresponding project notices and terms in licenses/
+   and in each materialized source tree. See each task's provenance.json
+   for source URLs. The upstream projects have not endorsed this work.
+
+   This product includes software developed by Daniel Kroening,
+   Edmund Clarke,
+   Computer Science Department, University of Oxford
+   Computer Science Department, Carnegie Mellon University
+
+   Review the original notices before redistribution. In particular, the
+   pinned Tidy3D release has separate LICENSE and COPYRIGHT texts with
+   different terms. Both are preserved. No permission to relicense
+   upstream material is implied.
+
+Full hash of the reference commit:
+4fe4a73bb818a00b2cc50220e965fc803963f4ac
+
+--------------------------------------------------------------------------
+Original MIT License (applies to the earlier commits described in item 2)
+--------------------------------------------------------------------------
+
+MIT License
+
+Copyright (c) 2026 Scientific Coding RL Environment contributors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.

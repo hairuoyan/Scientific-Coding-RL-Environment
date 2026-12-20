@@ -1,4 +1,7 @@
 ---
+license: other
+license_name: mitnc-1.0
+license_link: LICENSE
 language:
 - en
 tags:
@@ -39,4 +42,4 @@ training task as evidence of generalization.
 [Pipeline and usage](https://github.com/canxiusi/Scientific-Coding-RL-Environment/tree/main/sft)
 · [Public task archives](https://huggingface.co/datasets/canxiusi/Scientific-Coding-RL-Environment)
 
-See `licenses/` and `NOTICE` for upstream terms on excerpts and patch content.
+Original packaging and documentation are licensed under MIT + NO CLAUDE (`MITNC-1.0`, see `LICENSE` and `NOTICE`). See `licenses/` and `NOTICE` for upstream terms on excerpts and patch content.

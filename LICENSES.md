@@ -1,6 +1,6 @@
 # Source notices
 
-The [root license](LICENSE) covers original orchestration and documentation. Keep the following upstream texts with the corresponding materials. The local workspaces also contain file-specific notices.
+The [root license](LICENSE) is the **MIT + NO CLAUDE License (`MITNC-1.0`, `LicenseRef-MITNC-1.0`)**, which covers original orchestration and documentation; earlier commits remain available under the original MIT License recorded in [NOTICE](NOTICE). Keep the following upstream texts with the corresponding materials. The local workspaces also contain file-specific notices.
 
 | Project | Files retained |
 | --- | --- |
