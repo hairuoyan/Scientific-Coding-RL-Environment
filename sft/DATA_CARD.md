@@ -39,7 +39,7 @@ This is a smoke-test training split. Rows from the same repair overlap.
 Keep all variants of a task together. Do not report evaluation on either
 training task as evidence of generalization.
 
-[Pipeline and usage](https://github.com/canxiusi/Scientific-Coding-RL-Environment/tree/main/sft)
+[Pipeline and usage](https://github.com/hairuoyan/Scientific-Coding-RL-Environment/tree/main/sft)
 · [Public task archives](https://huggingface.co/datasets/canxiusi/Scientific-Coding-RL-Environment)
 
 Original packaging and documentation are licensed under MIT + NO CLAUDE (`MITNC-1.0`, see `LICENSE` and `NOTICE`). See `licenses/` and `NOTICE` for upstream terms on excerpts and patch content.
